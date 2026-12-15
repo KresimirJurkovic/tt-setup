@@ -1,0 +1,20 @@
+---
+import { PRODUCT_NAME } from "@tt-setup/core";
+import Counter from "../components/Counter.tsx";
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{PRODUCT_NAME}</title>
+  </head>
+  <body>
+    <main>
+      <h1>{PRODUCT_NAME}</h1>
+      <p>Build and share your table tennis setup. Coming soon.</p>
+      <!-- Phase 0 smoke test for a Preact island; removed when the builder arrives (Phase 5). -->
+      <Counter client:load />
+    </main>
+  </body>
+</html>

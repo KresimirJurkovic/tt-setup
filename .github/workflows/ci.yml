@@ -1,0 +1,55 @@
+name: CI
+
+# D-027: skip what a change can't affect.
+# - Docs-only changes don't run CI at all.
+# - Pull requests run only the packages that changed, plus the packages that depend on them.
+# - Every push to main runs everything, as the safety net.
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["docs/**", "**/*.md"]
+  pull_request:
+    paths-ignore: ["docs/**", "**/*.md"]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # needed to compare against the base branch
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Decide what to run
+        id: scope
+        run: |
+          if [[ "${{ github.event_name }}" == "pull_request" ]]; then
+            f="$(./scripts/affected-filter.sh "origin/${{ github.base_ref }}")"
+          else
+            f="-r"
+          fi
+          echo "filter=$f" >> "$GITHUB_OUTPUT"
+          if [[ "$f" == "-r" ]] || pnpm "$f" ls --depth -1 --json | grep -q '"@tt-setup/web"'; then web=yes; else web=no; fi
+          echo "web=$web" >> "$GITHUB_OUTPUT"
+          echo "Running with: $f"
+      - name: Typecheck
+        run: pnpm ${{ steps.scope.outputs.filter }} typecheck
+      - name: Unit and integration tests
+        run: pnpm ${{ steps.scope.outputs.filter }} test
+      - name: Build
+        run: pnpm ${{ steps.scope.outputs.filter }} build
+      - name: Install Playwright browser
+        if: steps.scope.outputs.web == 'yes'
+        run: pnpm --filter @tt-setup/web exec playwright install --with-deps chromium
+      - name: End-to-end tests (desktop + mobile)
+        if: steps.scope.outputs.web == 'yes'
+        run: pnpm test:e2e
