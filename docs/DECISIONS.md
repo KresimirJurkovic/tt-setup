@@ -147,3 +147,33 @@ Date: 2026-12-15 · Status: active (owner requirement)
 ## D-028: Public repo, private notes
 Date: 2026-12-15 · Status: active
 The repo became public (free GitHub Pages). Business analysis, research notes, outreach and anything about people stay in the owner's private Claude project; the repo keeps only what's needed to build (see CLAUDE.md). History was squashed into one commit when this rule was introduced.
+
+## D-029: Blade catalogue is scraped from official brand sites
+Date: 2026-12-16 · Status: active
+What: `packages/catalogue-scraper` (TypeScript, D-024) writes `data/blades.json` and `data/coverage.md` for 11 brands: Butterfly, JOOLA, Nittaku, VICTAS, Tibhar, Yasaka, DONIC, STIGA, andro, GEWO, XIOM. Run with `pnpm --filter @tt-setup/catalogue-scraper scrape` (`--only donic,gewo`, `--refresh`).
+Rules:
+- Official brand sites only (see D-032), never third-party databases or shops (D-011, D-021).
+- One adapter per brand (discover, fetch, parse), isolated so one broken site can't stop the others. JSON endpoints first (Shopify, WordPress REST, Next.js data); no headless browser needed for any brand.
+- Polite fetching: robots.txt respected, at most one request per 2 s per host, a named User-Agent linking to this repo, raw responses cached on disk (`.cache/`, gitignored) so re-runs and debugging don't hit the sites again. No terms of use forbidding automated access were found on the brand sites checked.
+- Every value carries its `source_url` and `checked_at`. A value the brand doesn't publish is `null`. Nothing is guessed, and specs written only as prose are not extracted.
+- Output is validated with Zod; a schema test checks the committed data (D-020).
+
+## D-030: Blade IDs are append-only
+Date: 2026-12-16 · Status: active
+- IDs are `B-0001`, `B-0002`, … kept in `data/id_registry.json`, keyed by brand + normalised model name. An ID is never reused or renumbered (D-010).
+- A blade that disappears from its brand's site stays in the catalogue with `status: "discontinued"`; if it comes back it is `current` again with the same ID.
+- A brand whose run fails, or finds zero blades, is left untouched, so a broken site never marks a whole brand discontinued.
+- Renaming on the brand's side creates a new ID; merging old and new by hand is allowed through `aliases`, never by changing an ID.
+
+## D-031: Blade data normalisation
+Date: 2026-12-16 · Status: active
+- Canonical brand names as above; model names keep their original letters (diacritics, case as published, e.g. "FÉLIX LEBRUN ALL").
+- Handle variants of one blade merge into one record with a list of handle codes: FL (flared/concave/konkav/"Master"), ST (straight/gerade/"Classic", also "Straight XL"), AN (anatomic), CO (conic/konisch), CS (Chinese penhold), JP (Japanese penhold), KO (Korean penhold), PH (penhold, type not stated). When variants disagree on a value, the first one is kept and the conflict is listed in `coverage.md`.
+- Style keeps the published text and adds classes (DEF … OFF+); "AR" is read as ALL (DONIC and GEWO use it for Allround).
+- Brand speed/control ratings are stored as published with the brand's scale described; they are never converted between brands.
+- Weight: "85 g ±5" → `{min: 80, max: 90}`, "82-88 g" → range, a single number stays a number. A bound only ("< 80 g") is `null`, with a note.
+- Plies: total count, composition ("5+2") and the published text, so the original is always visible.
+
+## D-032: Which site counts as "official" per brand
+Date: 2026-12-16 · Status: active
+Where a brand runs regional sites, the scraper uses the one with the most complete spec data that is reachable: Butterfly from butterflyonline.com (its North American site, one spec table for all blades), JOOLA from joola.com (USA), Nittaku from nittaku.tt (Nittaku's official distributor for Germany/Europe), Yasaka from yasakatabletennis.com (yasaka.se redirects there), VICTAS from victas.com/en_gb, DONIC from donic.com/en, STIGA from stigasports.com/en (blades found through the sitemap, because the listing comes from a third-party search service), andro from andro.de/en, GEWO from gewo-tt.com, Tibhar from tibhar.info, XIOM from xiom.eu. Other brands sold on these sites (e.g. Nittaku on donic.com, Hallmark on gewo-tt.com) are skipped. EU sites for Butterfly and JOOLA: Q-014.
