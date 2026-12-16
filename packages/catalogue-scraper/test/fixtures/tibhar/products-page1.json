@@ -1,0 +1,156 @@
+[
+ {
+  "id": 67973,
+  "slug": "oh-junsung",
+  "status": "publish",
+  "link": "https://tibhar.info/shop/oh-junsung/",
+  "title": {
+   "rendered": "Oh Junsung"
+  },
+  "acf": {
+   "header_selection": "",
+   "ambient": "",
+   "ambient_video": "",
+   "tempo": "9+",
+   "kontrolle": "7-",
+   "gewicht": "85 +- 5",
+   "furniere": "5 + 2",
+   "griffformen": "konkav\r\ngerade",
+   "strategie": "Off+",
+   "tech_1": 34924,
+   "tech_2": "",
+   "technologie_1": "",
+   "technologie_2": "",
+   "technologie_3": ""
+  },
+  "class_list": [
+   "post-67973",
+   "product",
+   "type-product",
+   "status-publish",
+   "has-post-thumbnail",
+   "product_cat-hoelzer",
+   "product_cat-carbon",
+   "product_cat-off-hoelzer",
+   "first",
+   "instock",
+   "shipping-taxable",
+   "product-type-simple"
+  ]
+ },
+ {
+  "id": 61678,
+  "slug": "felix-lebrun-off",
+  "status": "publish",
+  "link": "https://tibhar.info/shop/felix-lebrun-off/",
+  "title": {
+   "rendered": "FÉLIX LEBRUN OFF-"
+  },
+  "acf": {
+   "header_selection": "",
+   "ambient": "",
+   "ambient_video": "",
+   "tempo": "8",
+   "kontrolle": "8-",
+   "gewicht": "85g",
+   "furniere": "5 + 2",
+   "griffformen": "konkav, gerade, anatomisch",
+   "strategie": "OFF-",
+   "tech_1": "",
+   "tech_2": "",
+   "technologie_1": "",
+   "technologie_2": "",
+   "technologie_3": ""
+  },
+  "class_list": [
+   "post-61678",
+   "product",
+   "type-product",
+   "status-publish",
+   "has-post-thumbnail",
+   "product_cat-hoelzer",
+   "product_cat-off-hoelzer",
+   "product_tag-lebrun",
+   "",
+   "instock",
+   "shipping-taxable",
+   "product-type-simple"
+  ]
+ },
+ {
+  "id": 46421,
+  "slug": "szoecs-signature-1",
+  "status": "publish",
+  "link": "https://tibhar.info/shop/szoecs-signature-1/",
+  "title": {
+   "rendered": "SZÖCS SIGNATURE 1"
+  },
+  "acf": {
+   "header_selection": "",
+   "ambient": 30155,
+   "ambient_video": "",
+   "tempo": "8-",
+   "kontrolle": "8+",
+   "gewicht": "80-90 g",
+   "furniere": "7",
+   "griffformen": "konkav<br>anatomisch<br>gerade",
+   "strategie": "OFF-",
+   "tech_1": "",
+   "tech_2": "",
+   "technologie_1": "",
+   "technologie_2": "",
+   "technologie_3": ""
+  },
+  "class_list": [
+   "post-46421",
+   "product",
+   "type-product",
+   "status-publish",
+   "has-post-thumbnail",
+   "product_cat-hoelzer",
+   "product_cat-off-hoelzer",
+   "first",
+   "instock",
+   "product-type-simple"
+  ]
+ },
+ {
+  "id": 46381,
+  "slug": "iv-l",
+  "status": "publish",
+  "link": "https://tibhar.info/shop/iv-l/",
+  "title": {
+   "rendered": "IV-L"
+  },
+  "acf": {
+   "header_selection": "",
+   "ambient": 30078,
+   "ambient_video": "",
+   "tempo": "7",
+   "kontrolle": "9-",
+   "gewicht": "85 g",
+   "furniere": "4",
+   "griffformen": "konkav<br>anatomisch<br>gerade<br>konisch",
+   "strategie": "ALL",
+   "tech_1": "",
+   "tech_2": "",
+   "technologie_1": "",
+   "technologie_2": "",
+   "technologie_3": ""
+  },
+  "class_list": [
+   "post-46381",
+   "product",
+   "type-product",
+   "status-publish",
+   "has-post-thumbnail",
+   "product_cat-all-hoelzer",
+   "product_cat-hoelzer",
+   "product_tag-iv",
+   "product_tag-iv-l-s",
+   "first",
+   "instock",
+   "product-type-simple"
+  ]
+ }
+]

@@ -1,0 +1,28 @@
+{
+ "products": [
+  {
+   "id": 9373459120342,
+   "title": "JOOLA Hugo Calderano ARY-C",
+   "handle": "joola-hugo-calderano-ary-c",
+   "body_html": "<p>The Hugo Calderano ARY-c is the blade of choice for the 2025 World Cup Champion from Brazil. With it's distinct green and yellow design, the inner layer ARY-c fiber blade is tailored for the powerful and versatile game of one of the world's best table tennis athletes.\u00a0<br><br>Alongside JOOLA's other premium blades, the blade combines a finely crafted Italian made handle, with high quality materials and Korean manufacturing. With its Limba outer layer, the blade offers exceptional spin and speed with the ability to play aggressively at close and mid-distance, with high safety windows further back from the table.\u00a0</p>\n<p><strong>PHYSICAL SPECIFICATIONS</strong><br><br>Blade thickness: 6mm\u00a0<br>Head dimensions: 158mm x 152mm<br>Weight range: 88g \u00b13g\u00a0<br>Handle types: FL (Flared), ST (Straight)<br>Handle dimensions: FL 100mm x 34mm, ST 100mm x 28mm</p>\n<p style=\"text-align: center;\">\u00a0</p>\n<p><img src=\"https://cdn.shopify.com/s/files/1/0685/6943/2278/files/A7406730_ARY_C_small_a039e56d-b52c-4392-81e8-7fb389be9afa.jpg?v=1784750143\" alt=\"\" style=\"display: block; margin-left: auto; margin-right: auto;\"></p>",
+   "product_type": "Table Tennis Composite",
+   "tags": [
+    "coupon-eligible",
+    "premium-table-tennis-blades",
+    "shop-table-tennis",
+    "table-tennis",
+    "table-tennis-blades"
+   ],
+   "options": [
+    {
+     "name": "Handle",
+     "position": 1,
+     "values": [
+      "Flared",
+      "Straight"
+     ]
+    }
+   ]
+  }
+ ]
+}

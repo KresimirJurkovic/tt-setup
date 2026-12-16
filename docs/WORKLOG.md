@@ -1,6 +1,11 @@
 # Worklog
 Newest first. Append only.
 
+## 2026-12-16
+- Phase 1, blades: built `packages/catalogue-scraper` (D-029 to D-032): fetcher with robots.txt, 2 s per host and disk cache; Zod schema; normalisation (weights, plies, handles, style, ratings); append-only ID registry; one adapter per brand for 11 brands; coverage report. 113 Vitest tests against trimmed real pages and units, plus 3 tests that check the committed data (schema, IDs, registry).
+- First full live run: `data/blades.json` with 477 current blades (Butterfly 58, JOOLA 28, Nittaku 38, VICTAS 49, Tibhar 57, Yasaka 20, DONIC 80, STIGA 40, andro 29, GEWO 43, XIOM 35), `data/id_registry.json` (B-0001 to B-0477), `data/coverage.md`.
+- Not done: rubbers; EU sites for Butterfly/JOOLA (Q-014); penhold-variant grain (Q-013, Q-016); weight bounds (Q-015). One andro tile (a towel) returns 403 and is reported as a failure; it is not a blade.
+
 ## 2026-12-15 (late)
 - Repo made public. Moved internal notes out of the repo, rewrote docs to be public-safe, squashed history into one commit (D-028). Research findings kept privately; technical questions carried over as Q-011 and Q-012.
 
